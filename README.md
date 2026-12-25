@@ -1,4 +1,4 @@
-# JR Script V2.1.0
+# JR Script V2.2.5
 
 **All-in-One Toolkit for Termux**
 
@@ -14,6 +14,10 @@
 - **Copy your Device ID / HWID** and send it to **[@jrazaque](https://t.me/jrazaque)** to get your key
 - **Absolute expiry** — expired keys **never work again**
 - **Minutes / Hours / Days / Unlimited** keys supported
+
+### 🔄 Forget / Reset Key
+- Press **`f`** on the license prompt screen to forget/clear the old license key.
+- **`[f] = forget old license (clear)`** — Clears the saved key from the device and asks for a new license key.
 
 ---
 
