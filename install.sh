@@ -1,9 +1,9 @@
-#!/bin/bash
+#!/data/data/com.termux/files/usr/bin/bash
 
 clear
 
 echo "================================"
-echo "   JR SCRIPT INSTALLER v2.1.0"
+echo "   JR SCRIPT INSTALLER v2.2.5"
 echo "================================"
 echo
 
@@ -21,7 +21,6 @@ pkg install wget unzip python -y
 
 echo "[3/6] Library path..."
 grep -q "LD_LIBRARY_PATH" ~/.bashrc || echo 'export LD_LIBRARY_PATH=/data/data/com.termux/files/usr/lib:$LD_LIBRARY_PATH' >> ~/.bashrc
-
 export LD_LIBRARY_PATH=/data/data/com.termux/files/usr/lib:$LD_LIBRARY_PATH
 
 echo "[4/6] Downloading..."
@@ -31,7 +30,7 @@ rm -f "$HOME/jrscanv2.zip"
 rm -f "$HOME/jrscanv2"
 
 wget -O "$HOME/jrscanv2.zip" \
-"https://github.com/jrazaque/jrscan-release/releases/download/v2.1.0/jrscanv2.zip"
+"https://github.com/jrazaque/jrscan-release/releases/latest/download/jrscanv2.zip"
 
 if [ ! -f "$HOME/jrscanv2.zip" ]; then
     echo "Error: Download failed"
@@ -48,12 +47,16 @@ fi
 
 chmod +x "$HOME/jrscanv2"
 
-echo "[6/6] Alias setup..."
+echo "[6/6] Installing command..."
+cp "$HOME/jrscanv2" "$PREFIX/bin/jrscanv2"
+chmod +x "$PREFIX/bin/jrscanv2"
 
-grep -q "alias jrscanv2=" ~/.bashrc || \
-echo 'alias jrscanv2="~/jrscanv2"' >> ~/.bashrc
+# Purana alias agar ho to hata dein
+unalias jrscanv2 2>/dev/null
+sed -i '/alias jrscanv2=/d' ~/.bashrc 2>/dev/null
 
-source ~/.bashrc
+rm -f "$HOME/jrscanv2" "$HOME/jrscanv2.zip"
+hash -r 2>/dev/null || true
 
 echo
 echo "================================"
@@ -72,4 +75,4 @@ echo
 
 read -p "Press Enter to run..."
 
-exec "$HOME/jrscanv2"
+exec "$PREFIX/bin/jrscanv2"
